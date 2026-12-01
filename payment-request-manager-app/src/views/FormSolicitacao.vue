@@ -99,56 +99,56 @@ onMounted(() => {
   <div id="formNewRequest">
     <div class="fields">
       <div style="width: 100%;" >
-        <label for="cpfCnpj">CPF/CNPJ</label>
-        <Select id="cpfCnpj" style="width: 100%;" placeholder="Selecione" :options="solicitantes" option-label="cpfCnpj" option-value="id" v-model="novaSolicitacao.solicitante_id" @change="erros.solicitante_id = ''">
+        <label data-cy="cpf-cnpj-label" for="cpfCnpj">CPF/CNPJ</label>
+        <Select data-cy="cpf-cnpj-field" id="cpfCnpj" style="width: 100%;" placeholder="Selecione" :options="solicitantes" option-label="cpfCnpj" option-value="id" v-model="novaSolicitacao.solicitante_id" @change="erros.solicitante_id = ''">
         <template #option="slotProps">
           <div>
             {{ slotProps.option.cpfCnpj.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4').replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5') }}
           </div>
         </template>
       </Select>
-        <Message v-if="erros.solicitante_id" severity="error" size="small" variant="simple" :life="10000">{{erros.solicitante_id}}</Message>
+        <Message data-cy="message-solicitante" v-if="erros.solicitante_id" severity="error" size="small" variant="simple" :life="10000">{{erros.solicitante_id}}</Message>
       </div>
       
       <div style="width: 100%;">
-        <label for="dataDaSolicitacao">Data</label>
-        <DatePicker id="dataDaSolicitacao" style="width: 100%;" v-model="novaSolicitacao.dataDaSolicitacao" placeholder="AAAA-MM-DD" showIcon dateFormat="yy-mm-dd"/>
-        <Message v-if="erros.dataSolicitacao" severity="error" size="small" variant="simple" :life="10000" >{{erros.dataSolicitacao}}</Message>
+        <label data-cy="data-da-solicitacao-label" for="dataDaSolicitacao">Data</label>
+        <DatePicker data-cy="data-da-solicitacao-field" id="dataDaSolicitacao" style="width: 100%;" v-model="novaSolicitacao.dataDaSolicitacao" placeholder="AAAA-MM-DD" showIcon dateFormat="yy-mm-dd"/>
+        <Message data-cy="message-data-da-solicitacao" v-if="erros.dataSolicitacao" severity="error" size="small" variant="simple" :life="10000" >{{erros.dataSolicitacao}}</Message>
       </div>
     </div>
 
     <div class="fields">
       <div style="width: 100%;">
-        <label for="status">Status</label>
-        <Select id="status" style="width: 100%;" placeholder="Selecione" :options="['SOLICITADO']" v-model="novaSolicitacao.status" />
-        <Message v-if="erros.status" severity="error" size="small" variant="simple" :life="10000" >{{erros.status}}</Message>
+        <label data-cy="status-label" for="status">Status</label>
+        <Select data-cy="status-field" id="status" style="width: 100%;" placeholder="Selecione" :options="['SOLICITADO']" v-model="novaSolicitacao.status" />
+        <Message data-cy="message-status" v-if="erros.status" severity="error" size="small" variant="simple" :life="10000" >{{erros.status}}</Message>
       </div>
       
       <div style="width: 100%;">
-        <label for="categoria">Categoria</label>
-        <Select id="categoria" style="width: 100%;" placeholder="Selecione" :options="categorias" option-label="nome" option-value="id" v-model="novaSolicitacao.categoria_id" />
-        <Message v-if="erros.categoria_id" severity="error" size="small" variant="simple" :life="10000" >{{erros.categoria_id}}</Message>
+        <label data-cy="categoria-label" for="categoria">Categoria</label>
+        <Select data-cy="categoria-field" id="categoria" style="width: 100%;" placeholder="Selecione" :options="categorias" option-label="nome" option-value="id" v-model="novaSolicitacao.categoria_id" />
+        <Message data-cy="message-categoria" v-if="erros.categoria_id" severity="error" size="small" variant="simple" :life="10000" >{{erros.categoria_id}}</Message>
       </div>
     </div>
 
     <div class="fields">
       <div style="width: 100%;">
-        <label for="descricao">Descrição</label>
-        <InputText id="descricao" style="width: 100%;" placeholder="Descreva" v-model="novaSolicitacao.descricao" />
-        <Message v-if="erros.descricao" severity="error" size="small" variant="simple" :life="10000">{{erros.descricao}}</Message>
+        <label data-cy="descricao-label" for="descricao">Descrição</label>
+        <InputText data-cy="descricao-field" id="descricao" style="width: 100%;" placeholder="Descreva" v-model="novaSolicitacao.descricao" />
+        <Message data-cy="message-descricao" v-if="erros.descricao" severity="error" size="small" variant="simple" :life="10000">{{erros.descricao}}</Message>
       </div>
 
       <div style="width: 100%;">
-        <label for="valor">Valor</label>
-        <InputNumber id="valor" style="width: 100%;" mode="currency" currency="BRL" placeholder="R$" v-model="novaSolicitacao.valor" />
-        <Message v-if="erros.valor" severity="error" size="small" variant="simple" :life="10000">{{erros.valor}}</Message>
+        <label data-cy="valor-label" for="valor">Valor</label>
+        <InputNumber data-cy="valor-field" id="valor" style="width: 100%;" mode="currency" currency="BRL" placeholder="R$" v-model="novaSolicitacao.valor" />
+        <Message data-cy="message-valor" v-if="erros.valor" severity="error" size="small" variant="simple" :life="10000">{{erros.valor}}</Message>
       </div>
     </div>
   </div>
   
   <div style="display: flex; margin-top: 1rem; gap: 1rem; justify-content: end; margin-right: 5rem;">
-    <Button label="Voltar" class="p-button-danger" @click="fecharDrawer" />
-    <Button label="Salvar" @click="criarNovaSolicitacao" />
+    <Button data-cy="voltar-button" label="Voltar" class="p-button-danger" @click="fecharDrawer" />
+    <Button data-cy="salvar-button" label="Salvar" @click="criarNovaSolicitacao" />
   </div>
 </template>
 
