@@ -158,7 +158,7 @@ onMounted(() => {
   <DataTable  :value="solicitacoes" :loading="loading"  paginator :rows="numeroDeRegistros" :totalRecords="totalRecords"  :lazy="true" @page="onPage($event)" >
     <template #header>
       <div class="table-header">
-        <h2>Solicitações de Pagamento</h2>
+        <h2 data-cy="solicitacoes-de-pagamento-header">Solicitações de Pagamento</h2>
         <div style="display: flex; gap: 1rem;">
           <Button data-cy="filtrar-solicitacoes" label="Filtrar"  @click="isVisibleFilterDialog = true" icon="pi pi-filter" iconPos="right"/>
             <!-- <RouterLink to="/solicitacoes" > -->
