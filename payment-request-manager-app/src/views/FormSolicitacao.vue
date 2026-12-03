@@ -44,11 +44,11 @@ const erros = reactive<CamposErros>({
 const categorias = ref<Categoria[]>([]);
 const solicitantes = ref<Solicitante[]>([]);
 
-async function obterCategorias() {
+async function obterCategorias(): Promise<void> {
   categorias.value = await categoriaService.buscarTodasAsCategorias();
 }
 
-async function obterSolicitantes() {
+async function obterSolicitantes(): Promise<void> {
   solicitantes.value = await solicitanteService.buscarTodosOsSolicitantes();
 }
 
