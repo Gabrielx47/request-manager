@@ -78,7 +78,7 @@ function onPage(event: any) {
   loading.value = false;
 }
 
-async function listarDadosDasSolicitacoes() {
+async function listarDadosDasSolicitacoes(): void {
   console.log(`Buscando dados para página ${numeroDaPagina.value} com ${numeroDeRegistros.value} registros por página.`);
 
   isError.value = false;
@@ -100,7 +100,7 @@ async function listarDadosDasSolicitacoes() {
 }
 
 
-async function encontrarTodasCategorias() {
+async function encontrarTodasCategorias(): void {
   const resultado = await categoriaService.buscarTodasAsCategorias();
   categorias.value = resultado as Categoria[];  
 }
@@ -110,7 +110,7 @@ async function atualizarStatusDaSolicitacao(id: number, novoStatus: string) {
     console.log("isMessageVisible antes da atualização:", isMessageVisible.value);
 
     const resultado = await solicitacaoService.atualizarStatusDaSolicitacao(id, novoStatus);
-
+  
     message.value = resultado.mensagem;
     messageSeverity.value = resultado.sucesso ? 'success' : 'error';
     isMessageVisible.value = true;
