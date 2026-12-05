@@ -64,7 +64,7 @@ describe('Testando as Funcionalidades de Solicitação de Pagamento', () => {
     cy.wait('@listarSolicitacoes');
     cy.wait('@listarCategorias');
 
-    cy.contains('button', 'Detalhes').click({ force: true });
+    cy.contains('button', 'Detalhes').click();
     cy.wait('@detalharSolicitacao');
 
     cy.fixture('solicitacao-pagamento/solicitacao-1-detalhes.json').then((solicitacao) => {
