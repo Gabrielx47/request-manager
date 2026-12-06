@@ -34,6 +34,7 @@ function formatarData(data?: Date | string) {
 
 <template>
   <Dialog
+    data-cy="details-dialog"
     v-model:visible="visible"
     header="Detalhes da Solicitação"
     modal
@@ -41,7 +42,7 @@ function formatarData(data?: Date | string) {
     :draggable="false"
   >
     <div v-if="props.campos?.length" class="details-dialog">
-      <p v-for="campo in props.campos" :key="campo.titulo">
+      <p :data-cy="`${campo.titulo}-field`" v-for="campo in props.campos" :key="campo.titulo">
         <strong>{{ campo.titulo }}:</strong> {{ campo.valor ?? '' }}
       </p>
     </div>
