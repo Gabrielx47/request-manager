@@ -138,7 +138,7 @@ onMounted(() => {
     listarDadosDasSolicitacoes();
     encontrarTodasCategorias();
 
-    if(history.state && history.state.mensagemDeCriacaoDaSolicitacao) {
+    if(history?.state?.mensagemDeCriacaoDaSolicitacao) {
       message.value = history.state.mensagemDeCriacaoDaSolicitacao;
       messageSeverity.value = "success";
       isMessageVisible.value = true;
