@@ -78,7 +78,7 @@ function onPage(event: any) {
   loading.value = false;
 }
 
-async function listarDadosDasSolicitacoes(): void {
+async function listarDadosDasSolicitacoes(): Promise<void> {
   console.log(`Buscando dados para página ${numeroDaPagina.value} com ${numeroDeRegistros.value} registros por página.`);
 
   isError.value = false;
@@ -100,7 +100,7 @@ async function listarDadosDasSolicitacoes(): void {
 }
 
 
-async function encontrarTodasCategorias(): void {
+async function encontrarTodasCategorias(): Promise<void> {
   const resultado = await categoriaService.buscarTodasAsCategorias();
   categorias.value = resultado as Categoria[];  
 }
