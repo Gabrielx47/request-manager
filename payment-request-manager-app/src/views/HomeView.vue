@@ -74,7 +74,9 @@ function onPage(event: any) {
   numeroDaPagina.value = page;
   numeroDeRegistros.value = rows;
   loading.value = true;
-  listarDadosDasSolicitacoes();
+  listarDadosDasSolicitacoes().catch(error => {
+    console.error("Erro ao listar solicitações:", error);
+  });
   loading.value = false;
 }
 
