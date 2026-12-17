@@ -203,8 +203,8 @@ onMounted(() => {
 
   <Dialog v-model:visible="isVisibleFilterDialog" header="Filtrar Solicitações" modal>
     <div style="display: flex; flex-direction: column; gap: 1rem;">
-      <span><strong>Status</strong></span>
-      <Select data-cy="status-filtro" v-model="filtro.status" placeholder="Status" :options="['SOLICITADO', 'LIBERADO', 'APROVADO', 'REJEITADO', 'CANCELADO']" />
+      <label for="input-status" ><span><strong>Status</strong></span></label>
+      <Select id="input-status" data-cy="status-filtro" v-model="filtro.status" placeholder="Status" :options="['SOLICITADO', 'LIBERADO', 'APROVADO', 'REJEITADO', 'CANCELADO']" />
 
       <span><strong>Período</strong></span>
       <div style="display: flex; gap: 1rem;">
@@ -213,8 +213,8 @@ onMounted(() => {
       </div>
       <Message v-if="isError" severity="error" size="small" variant="simple" :life="10000">{{erro}}</Message>
 
-      <span><strong>Categoria</strong></span>
-      <Select data-cy="categoria-filtro" v-model="filtro.categoria" placeholder="Categoria" :options="categorias" option-label="nome" option-value="nome" />
+      <label for="input-categoria" ><span><strong>Categoria</strong></span></label>
+      <Select id="input-categoria" data-cy="categoria-filtro" v-model="filtro.categoria" placeholder="Categoria" :options="categorias" option-label="nome" option-value="nome" />
       <div style="display: flex; gap: 1rem; align-self: center;" >
         <Button data-cy="limpar-filtros" label="Limpar" icon="pi pi-filter-slash" iconPos="right" @click="limparFiltros" class="p-button-danger" />
         <Button data-cy="aplicar-filtros" label="Aplicar" icon="pi pi-filter-fill" iconPos="right" @click="aplicarFiltros" />
