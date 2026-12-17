@@ -135,8 +135,12 @@ function showResponseMessage(text: string) {
 }
 
 onMounted(() => {
-    listarDadosDasSolicitacoes();
-    encontrarTodasCategorias();
+    listarDadosDasSolicitacoes().catch(error => {
+      console.error("Erro ao listar solicitações:", error);
+    });
+    encontrarTodasCategorias().catch(error => {
+      console.error("Erro ao obter categorias:", error);
+    });
 
     if(history?.state?.mensagemDeCriacaoDaSolicitacao) {
       message.value = history.state.mensagemDeCriacaoDaSolicitacao;
