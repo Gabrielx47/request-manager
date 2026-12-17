@@ -90,8 +90,12 @@ async function criarNovaSolicitacao() {
 }
 
 onMounted(() => {
-  obterCategorias();
-  obterSolicitantes();
+  obterCategorias().catch(error => {
+    console.error("Erro ao obter categorias:", error);
+  });
+  obterSolicitantes().catch(error => {
+    console.error("Erro ao obter solicitantes:", error);
+  });
 });
 </script>
 
