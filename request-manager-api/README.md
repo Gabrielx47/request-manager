@@ -1,18 +1,18 @@
 # Request Manager API
 
-API REST para gerenciamento de solicitações de pagamento, desenvolvida com Spring Boot 4.0.6 e Java 21.
+API REST para gerenciamento de solicitações de pagamento, desenvolvida com Spring Boot 4.0.6 e Java 25.
 
 ## 🛠️ Tech Stack
 
 - **Spring Boot** 4.0.6 - Framework web Java
-- **Java** 21 - Linguagem de programação
+- **Java** 25 (LTS) - Linguagem de programação
 - **Spring Data JPA** - Acesso a dados
 - **Spring Validation** - Validação de dados
 - **Maven** - Gerenciador de dependências e build
 
 ## 📋 Requisitos
 
-- **Java 21** - JDK instalado
+- **Java 25** - JDK instalado
 - **Maven** - Incluído no projeto como Maven Wrapper (`mvnw`)
 
 ## 🚀 Configuração e Execução
@@ -158,7 +158,7 @@ mvnw.cmd clean install  # Windows
 ```bash
 java -version
 ```
-Deve ser Java 21 ou superior. [Baixe aqui](https://www.oracle.com/java/technologies/downloads/)
+Deve ser Java 25 ou superior. [Baixe aqui](https://www.oracle.com/java/technologies/downloads/)
 
 ### Problema: "Erro ao compilar"
 **Solução**: Limpe o cache e reinstale:
@@ -170,7 +170,7 @@ Deve ser Java 21 ou superior. [Baixe aqui](https://www.oracle.com/java/technolog
 
 - [Documentação Spring Boot 4.0](https://docs.spring.io/spring-boot/4.0.6/reference/html/)
 - [Spring Data JPA](https://docs.spring.io/spring-data/jpa/reference/)
-- [Java 21 Documentation](https://docs.oracle.com/en/java/javase/21/)
+- [Java 25 Documentation](https://docs.oracle.com/en/java/javase/25/)
 
 ## 🔌 Integração Frontend
 

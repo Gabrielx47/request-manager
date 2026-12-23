@@ -33,7 +33,7 @@ https://github.com/user-attachments/assets/991327cf-1e40-4dfd-b4cc-0e5f4365b01e
 - **Git** - Para clonar e gerenciar o repositório
 
 ### Para a API (`request-manager-api`)
-- **Java 21** - Desenvolvida com Spring Boot 4.0.6
+- **Java 25 (LTS)** - Desenvolvida com Spring Boot 4.0.6
 - **Maven** - Build tool (incluído com o `mvnw`)
 - **Docker** e **Docker Compose** (obrigatório) - Para executar o banco de dados MySQL em contêineres
 
