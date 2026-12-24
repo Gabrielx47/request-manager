@@ -81,4 +81,31 @@ describe('Testando as Funcionalidades de Solicitação de Pagamento', () => {
       });
     });
   });
+
+  it('Deve atualizar status de uma solicitação existente', () => {
+    cy.wait('@listarSolicitacoes');
+
+    cy.intercept('PATCH', 'http://localhost:5000/solicitacoes/1', {
+      statusCode: 200,
+      headers: { 'content-type': 'text/plain' },
+      body: 'Solicitação atualizada com sucesso',
+    }).as('atualizarSolicitacao');
+
+    cy.fixture('solicitacao-pagamento/solicitacoes.json').then((solicitacoes) => {
+      solicitacoes.content[0].status = 'APROVADO';
+      cy.intercept('GET', 'http://localhost:5000/solicitacoes*', {
+        body: solicitacoes,
+      }).as('listarSolicitacoesAtualizadas');
+    });
+
+    cy.get('[data-cy="status-1"]').click();
+    cy.contains('[role="option"]', 'APROVADO').click();
+
+    cy.wait('@atualizarSolicitacao').its('request.body').should('deep.equal', {
+      status: 'APROVADO',
+    });
+    cy.wait('@listarSolicitacoesAtualizadas');
+    cy.get('[data-cy="status-1"]').should('contain', 'APROVADO');
+    cy.contains('Solicitação atualizada com sucesso').should('be.visible');
+  });
 });
