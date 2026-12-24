@@ -183,7 +183,7 @@ onMounted(() => {
     <Column data-cy="categoria-{{data.id}}" field="nomeDaCategoria" header="Categoria"></Column>  
     <Column data-cy="status-{{data.id}}" field="status" header="Status">
       <template #body="{data}">
-        <Select :options="['SOLICITADO', 'LIBERADO', 'APROVADO', 'REJEITADO', 'CANCELADO']" v-model="data.status" @change="atualizarStatusDaSolicitacao(data.id, data.status)" />
+        <Select :data-cy="`status-${data.id}`" :options="['SOLICITADO', 'LIBERADO', 'APROVADO', 'REJEITADO', 'CANCELADO']" v-model="data.status" @change="atualizarStatusDaSolicitacao(data.id, data.status)" />
       </template>
     </Column>
     <Column data-cy="valor-{{data.id}}" field="valor" header="Valor">
